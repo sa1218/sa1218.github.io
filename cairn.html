@@ -1,16 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cairn — SA</title><meta name="description" content="A treasury workspace governed by a team’s Safe. Operators schedule vendor bills against spending limits and match completed payments to their original references."><meta name="author" content="SA"><meta name="theme-color" content="#f2f1ed"><meta property="og:type" content="website"><meta property="og:title" content="Cairn — SA"><meta property="og:description" content="A treasury workspace governed by a team’s Safe. Operators schedule vendor bills against spending limits and match completed payments to their original references."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https://github.com https://*.githubusercontent.com; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'none'"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head><body class="case-page" id="top"><a class="skip-link" href="#main">Skip to content</a><header class="site-header wrap"><a class="wordmark" href="index.html" aria-label="SA home">SA<span>/</span></a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="mailto:sa121812138@gmail.com">Email <span aria-hidden="true">↗</span></a></nav></header><main id="main">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cairn — SA</title><meta name="description" content="A treasury workspace governed by a team’s Safe. Operators schedule vendor bills against spending limits and match completed payments to their original references."><meta name="author" content="SA"><meta name="theme-color" content="#f2f1ed"><meta property="og:type" content="website"><meta property="og:title" content="Cairn — SA"><meta property="og:description" content="A treasury workspace governed by a team’s Safe. Operators schedule vendor bills against spending limits and match completed payments to their original references."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https://github.com https://*.githubusercontent.com; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'none'"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head><body class="case-page solidity-case" id="top"><a class="skip-link" href="#main">Skip to content</a><header class="site-header wrap"><a class="wordmark" href="index.html" aria-label="SA home">SA<span>/</span></a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="mailto:sa121812138@gmail.com">Email <span aria-hidden="true">↗</span></a></nav></header><main id="main">
 <section class="case-hero wrap">
   <a class="back-link" href="index.html#solidity">← Solidity projects</a>
   <div class="case-kicker"><span>Solidity / Safe treasury operations</span></div>
   <h1>Cairn</h1>
-  <div class="case-introduction"><h2>Pay a vendor while protecting the operating reserve.</h2><div><p>A treasury workspace governed by a team’s Safe. Operators schedule vendor bills against spending limits and match completed payments to their original references.</p><p class="tools">Solidity / Safe / ERC-20 / Base</p></div></div>
-  <div class="case-actions"><a class="text-link" href="#packages">See packages ↓</a><button class="video-trigger text-link" type="button" data-video="cairn-demo.mp4" data-title="Cairn" data-poster="cairn-overview.jpg"><span aria-hidden="true">▷</span> Watch demo</button><a class="text-link" href="mailto:sa121812138@gmail.com?subject=Project%20discussion%3A%20Cairn">Discuss this project ↗</a></div>
+  <div class="case-introduction"><h2>From an approved spending limit to a vendor’s receipt.</h2><div><p>A treasury workspace governed by a team’s Safe. Operators schedule vendor bills against spending limits and match completed payments to their original references.</p><p class="tools">Solidity / Safe / ERC-20 / Base</p></div></div>
+  <div class="case-actions"><a class="text-link" href="#workflow">Explore the workflow ↓</a><a class="text-link" href="#packages">See packages ↓</a><button class="video-trigger text-link" type="button" data-video="cairn-demo.mp4" data-title="Cairn" data-poster="cairn-overview.jpg"><span aria-hidden="true">▷</span> Watch demo</button><a class="text-link" href="mailto:sa121812138@gmail.com?subject=Project%20discussion%3A%20Cairn">Discuss this project ↗</a></div>
   <div class="market-links"><a class="market-link" href="https://www.fiverr.com/sacykr/build-a-safe-treasury-workflow-for-vendor-bills-and-spending-limits" target="_blank" rel="noopener noreferrer">Order on Fiverr <span aria-hidden="true">↗</span></a> <a class="market-link" href="https://www.upwork.com/services/product/development-it-a-custom-safe-treasury-workflow-for-budgets-and-vendor-payments-2129478608568175456" target="_blank" rel="noopener noreferrer">Order on Upwork <span aria-hidden="true">↗</span></a></div>
 </section>
 <figure class="case-cover wrap"><a href="cairn-overview.jpg" target="_blank" rel="noopener"><img src="cairn-overview.jpg" alt="The operations workspace for vendor bills, cash and reserves." width="1440" height="668"></a>
 <figcaption><span>The operations workspace for vendor bills, cash and reserves.</span><span>Open full image ↗</span></figcaption></figure>
-<section class="case-context wrap"><div><h2 class="eyebrow">The problem</h2><p>Can an operator commit the next vendor payment without spending the cash the team needs to keep on hand?</p></div><div><h2 class="eyebrow">Inside the workflow</h2><p>The Safe configures an approved vendor, budget and cash floor. Scheduling a bill reserves its amount. When the bill matures, its reference ties the payment back to the original obligation.</p></div></section>
+<section class="case-context wrap" aria-label="Project context">
+  <div><h2 class="eyebrow">The problem</h2><p>An operations team has an approved vendor bill and several competing uses for its cash. It needs to know which budget the bill consumes, when it becomes payable and what remains available for withdrawals.</p></div>
+  <div><h2 class="eyebrow">Engineering work</h2><p>The governing Safe sets payees, budgets and cash policy. The Solidity treasury enforces them, and the operator’s workspace keeps the bill reference, due date and payment receipt together.</p></div>
+</section>
+<section class="case-walkthrough wrap" id="workflow" aria-labelledby="workflow-heading">
+  <div class="walkthrough-head">
+    <h2 id="workflow-heading">Paying a vendor against a 2,000 dUSD budget</h2>
+    <nav aria-label="Technical details"><a href="#scope">Implementation ↓</a><a href="#verification">Verification ↓</a></nav>
+  </div>
+  <div class="walkthrough-content">
+    <ol class="walkthrough-steps">
+      <li><h3>Set the spending policy</h3><p>The Safe approves the vendor and gives production services a 2,000 dUSD spending limit. An operator can then schedule bills against that category.</p></li>
+      <li><h3>Reserve the vendor bill</h3><p>The operator books 650 dUSD for the approved vendor. The treasury reserves the amount immediately and assigns it to the budget period containing the due date.</p></li>
+      <li><h3>Pay and close the bill</h3><p>When the bill matures, the treasury transfers 650 dUSD to the recorded payee. The receipt closes the bill and leaves 1,350 dUSD in the category’s spending allowance.</p></li>
+    </ol>
+    <figure class="walkthrough-frame">
+      <a href="cairn-workflow.jpg" target="_blank" rel="noopener" aria-label="Open full-size Cairn workflow screenshot">
+        <img src="cairn-workflow.jpg" alt="Cairn vendor bill VEN-104 with 650 dUSD committed and 650 dUSD of outstanding bills." width="1440" height="668" loading="lazy">
+        <span aria-hidden="true">↗</span>
+      </a>
+      <figcaption>Bill VEN-104 reserves 650 dUSD when scheduled. Payment later uses the same vendor and reference.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="case-scope wrap" id="scope" aria-labelledby="scope-heading">
+  <div class="section-label"><h2 id="scope-heading">Full implementation scope</h2><button class="expand-all" type="button" aria-expanded="false" aria-controls="scope-modules">Expand all +</button></div>
+  <div class="module-list" id="scope-modules">
+    <details class="module-item" open>
+      <summary><span>Safe authority and operators</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>The customer’s Safe chooses operators, payees and reserve policy. Operators can schedule approved bills, allocate funds within limits and recall assets to the treasury.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Vendor bills and budget periods</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>A bill fixes the payee, reference, amount, category and due date. Its due date selects a fixed 30-day budget period. Paying the bill keeps the spend charged to that period.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Cash and spending capacity</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>The dashboard separates cash on hand from the value of strategy positions. The treasury deducts the cash floor, unpaid bills and pending withdrawals before calculating what it can invest.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Aave and ERC-4626 positions</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Each adapter connects one treasury to an approved market. Asset and liquidity checks govern withdrawals. Per-market and shared risk-group caps limit new allocations.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Withdrawals and partial payments</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>A Safe withdrawal joins a first-in, first-out queue. After providing for unpaid bills and the cash floor, the treasury can pay part of the oldest ticket. Its unpaid balance keeps its place.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Settlement and reconciliation</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Finance can match a bill’s reference, beneficiary and amount to its transaction and token transfer. The Safe’s payment result and the treasury’s bill state provide separate checks.</p>
+    </details>
+  </div>
+</section>
+<section class="evidence wrap" id="verification" aria-labelledby="verification-heading">
+  <div class="section-label"><h2 id="verification-heading">Verification record</h2><span>Cairn 2.0.1 · Local tests</span></div>
+  <div class="evidence-list case-checks">
+    <div><h3>Clean-install release</h3><p>The standalone package passed 79 core tests, including 25 treasury contract tests. The clean build reproduced the packaged contract catalog.</p></div>
+    <div><h3>A bill takes priority</h3><p>In a separate liquidity test, 380 test tokens could not cover a 400-token bill. Once cash reached 530, the vendor received 400, the first withdrawal ticket received 80, and the treasury retained its 50-token cash floor.</p></div>
+    <div><h3>Safe and strategy controls</h3><p>Local tests exercised two-owner Safe approvals, shared caps across strategies, failed redemptions and later recovery. The treasury checked actual token balances after recalls and payments.</p></div>
+  </div>
+</section>
 <section class="recording wrap"><div><h2>Workflow demo</h2><p>The vendor workflow follows the bill from its budget through payment.</p><button class="video-trigger text-link" type="button" data-video="cairn-demo.mp4" data-title="Cairn" data-poster="cairn-overview.jpg"><span aria-hidden="true">▷</span> Watch demo</button></div>
 <a class="recording-still" href="cairn-trace.jpg" aria-label="Open workflow screenshot"><img src="cairn-trace.jpg" alt="The vendor workflow follows the bill from its budget through payment." loading="lazy" width="1440" height="668"></a></section>
 <section class="packages wrap" id="packages"><div class="section-label"><h2>Project packages</h2><span>Fixed price · USD</span></div>
@@ -20,4 +80,9 @@
 <tr><th scope="row">Safe treasury on testnet</th><td>Move reserves, settle a vendor bill and match receipts on Base Sepolia.</td><td>$1,290</td><td>21 days</td></tr>
 </tbody></table>
 <div class="market-links"><a class="market-link" href="https://www.fiverr.com/sacykr/build-a-safe-treasury-workflow-for-vendor-bills-and-spending-limits" target="_blank" rel="noopener noreferrer">Order on Fiverr <span aria-hidden="true">↗</span></a> <a class="market-link" href="https://www.upwork.com/services/product/development-it-a-custom-safe-treasury-workflow-for-budgets-and-vendor-payments-2129478608568175456" target="_blank" rel="noopener noreferrer">Order on Upwork <span aria-hidden="true">↗</span></a></div></section>
+<section class="related case-related wrap" aria-labelledby="related-heading">
+  <div class="section-label"><h2 id="related-heading">Related projects</h2></div>
+  <a href="atlas.html"><div><h3>Ethereum Atlas</h3><p>Trace a supplier payment from a finance approval to its settlement export.</p></div><span aria-hidden="true">↗</span></a>
+  <a href="prism.html"><div><h3>Prism</h3><p>Follow incoming merchant revenue through a split payment and a reserve-funded refund.</p></div><span aria-hidden="true">↗</span></a>
+</section>
 <section class="contact" id="contact"><div class="wrap"><div class="section-label"><span>Contact</span><span>Project enquiries & collaboration</span></div><h2>Have something<br>in mind?</h2><a class="contact-email" href="mailto:sa121812138@gmail.com">sa121812138@gmail.com<span aria-hidden="true">↗</span></a><div class="contact-bottom"><p>A brief outline, your current stage, and a timeline<br>are a good place to start.</p><div><button type="button" class="copy-email" data-email="sa121812138@gmail.com">Copy email ⧉</button><span class="copy-feedback" role="status" aria-live="polite"></span></div></div></div></section></main><footer class="site-footer wrap"><a href="index.html">© SA · 2026</a><span>Solidity / Solana / Full-stack</span><a href="https://github.com/sa1218" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="#top">Back to top ↑</a></footer><dialog id="video-dialog" aria-labelledby="video-title"><div class="video-top"><h2 id="video-title"></h2><button type="button" class="dialog-close" aria-label="Close recording">×</button></div><video controls playsinline preload="none"></video><div class="video-help"><span>Project walkthrough · demonstration data</span><a class="video-original" href="#" target="_blank" rel="noopener">Open original <span aria-hidden="true">↗</span></a></div></dialog></body></html>

@@ -42,13 +42,22 @@
     video.pause(); video.removeAttribute('src'); video.load(); document.body.classList.remove('dialog-open');
   });
   const expandButton = document.querySelector('.expand-all');
-  if (expandButton) expandButton.addEventListener('click', () => {
+  if (expandButton) {
     const items = [...document.querySelectorAll('.case-scope details')];
-    const open = !items.every(item => item.open);
-    items.forEach(item => { item.open = open; });
-    expandButton.textContent = open ? 'Collapse all −' : 'Expand all +';
-    expandButton.setAttribute('aria-expanded', String(open));
-  });
+    const allOpen = () => items.every(item => item.open);
+    const syncExpandButton = () => {
+      const expanded = allOpen();
+      expandButton.textContent = expanded ? 'Collapse all −' : 'Expand all +';
+      expandButton.setAttribute('aria-expanded', String(expanded));
+    };
+    items.forEach(item => item.addEventListener('toggle', syncExpandButton));
+    expandButton.addEventListener('click', () => {
+      const open = !allOpen();
+      items.forEach(item => { item.open = open; });
+      syncExpandButton();
+    });
+    syncExpandButton();
+  }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const scene = document.querySelector('.scroll-scene');
   const panels = [...document.querySelectorAll('.scene-panel')];

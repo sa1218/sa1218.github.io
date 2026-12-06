@@ -1,16 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accord — SA</title><meta name="description" content="A Solidity escrow for clients and contractors. Both parties can follow the same agreement from funding and delivery through approval, dispute resolution and withdrawal."><meta name="author" content="SA"><meta name="theme-color" content="#f2f1ed"><meta property="og:type" content="website"><meta property="og:title" content="Accord — SA"><meta property="og:description" content="A Solidity escrow for clients and contractors. Both parties can follow the same agreement from funding and delivery through approval, dispute resolution and withdrawal."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https://github.com https://*.githubusercontent.com; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'none'"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head><body class="case-page" id="top"><a class="skip-link" href="#main">Skip to content</a><header class="site-header wrap"><a class="wordmark" href="index.html" aria-label="SA home">SA<span>/</span></a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="mailto:sa121812138@gmail.com">Email <span aria-hidden="true">↗</span></a></nav></header><main id="main">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accord — SA</title><meta name="description" content="A Solidity escrow for clients and contractors. Both parties can follow the same agreement from funding and delivery through approval, dispute resolution and withdrawal."><meta name="author" content="SA"><meta name="theme-color" content="#f2f1ed"><meta property="og:type" content="website"><meta property="og:title" content="Accord — SA"><meta property="og:description" content="A Solidity escrow for clients and contractors. Both parties can follow the same agreement from funding and delivery through approval, dispute resolution and withdrawal."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https://github.com https://*.githubusercontent.com; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'none'"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head><body class="case-page solidity-case" id="top"><a class="skip-link" href="#main">Skip to content</a><header class="site-header wrap"><a class="wordmark" href="index.html" aria-label="SA home">SA<span>/</span></a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="mailto:sa121812138@gmail.com">Email <span aria-hidden="true">↗</span></a></nav></header><main id="main">
 <section class="case-hero wrap">
   <a class="back-link" href="index.html#solidity">← Solidity projects</a>
   <div class="case-kicker"><span>Solidity / Milestone escrow</span></div>
   <h1>Accord</h1>
   <div class="case-introduction"><h2>Fund a milestone. Release it when the work is accepted.</h2><div><p>A Solidity escrow for clients and contractors. Both parties can follow the same agreement from funding and delivery through approval, dispute resolution and withdrawal.</p><p class="tools">Solidity / ERC-20 / Base / Hardhat</p></div></div>
-  <div class="case-actions"><a class="text-link" href="#packages">See packages ↓</a><button class="video-trigger text-link" type="button" data-video="accord-demo.mp4" data-title="Accord" data-poster="accord-overview.jpg"><span aria-hidden="true">▷</span> Watch demo</button><a class="text-link" href="mailto:sa121812138@gmail.com?subject=Project%20discussion%3A%20Accord">Discuss this project ↗</a></div>
+  <div class="case-actions"><a class="text-link" href="#workflow">Explore the workflow ↓</a><a class="text-link" href="#packages">See packages ↓</a><button class="video-trigger text-link" type="button" data-video="accord-demo.mp4" data-title="Accord" data-poster="accord-overview.jpg"><span aria-hidden="true">▷</span> Watch demo</button><a class="text-link" href="mailto:sa121812138@gmail.com?subject=Project%20discussion%3A%20Accord">Discuss this project ↗</a></div>
   <div class="market-links"><a class="market-link" href="https://www.fiverr.com/sacykr/build-a-solidity-milestone-escrow-for-clients-and-contractors" target="_blank" rel="noopener noreferrer">Order on Fiverr <span aria-hidden="true">↗</span></a> <a class="market-link" href="https://www.upwork.com/services/product/development-it-a-custom-milestone-escrow-for-client-and-contractor-payments-2129478143876948446" target="_blank" rel="noopener noreferrer">Order on Upwork <span aria-hidden="true">↗</span></a></div>
 </section>
 <figure class="case-cover wrap"><a href="accord-overview.jpg" target="_blank" rel="noopener"><img src="accord-overview.jpg" alt="The studio workspace used to follow a milestone agreement." width="1440" height="668"></a>
 <figcaption><span>The studio workspace used to follow a milestone agreement.</span><span>Open full image ↗</span></figcaption></figure>
-<section class="case-context wrap"><div><h2 class="eyebrow">The problem</h2><p>When can a contractor withdraw an approved milestone payment?</p></div><div><h2 class="eyebrow">Inside the workflow</h2><p>The walkthrough follows a 1,250-unit test milestone. Approval credits the contractor, who then withdraws. The workspace shows the resulting balance so both parties can reconcile the payout.</p></div></section>
+<section class="case-context wrap" aria-label="Project context">
+  <div><h2 class="eyebrow">The problem</h2><p>A client commissions a motion study. The contractor needs to see that the milestone is funded before starting. The client needs an agreed review window and a way to contest a delivery.</p></div>
+  <div><h2 class="eyebrow">Engineering work</h2><p>The Solidity escrow tracks funding, delivery, settlement and withdrawals. The private workspace holds the agreed scope and submitted files. Their on-chain fingerprints let participants check which version was approved.</p></div>
+</section>
+<section class="case-walkthrough wrap" id="workflow" aria-labelledby="workflow-heading">
+  <div class="walkthrough-head">
+    <h2 id="workflow-heading">From a motion study to a contractor payout</h2>
+    <nav aria-label="Technical details"><a href="#scope">Implementation ↓</a><a href="#verification">Verification ↓</a></nav>
+  </div>
+  <div class="walkthrough-content">
+    <ol class="walkthrough-steps">
+      <li><h3>Agree and fund</h3><p>The client and contractor open agreement MW-021 for one milestone and name an arbiter. Once the contractor accepts the scope, the client funds the escrow with 1,250 demo dollars.</p></li>
+      <li><h3>Review the delivery</h3><p>The contractor submits the fingerprint of the delivered file. The client approves that specific delivery, which credits 1,250 dUSD to the contractor.</p></li>
+      <li><h3>Withdraw and reconcile</h3><p>The contractor withdraws the full credit to their wallet. The activity log records the withdrawal separately from the approval, and the available credit returns to zero.</p></li>
+    </ol>
+    <figure class="walkthrough-frame">
+      <a href="accord-workflow.jpg" target="_blank" rel="noopener" aria-label="Open full-size Accord workflow screenshot">
+        <img src="accord-workflow.jpg" alt="Accord delivery approved by the client, with a contractor credit of 1,250 dUSD." width="1440" height="668" loading="lazy">
+        <span aria-hidden="true">↗</span>
+      </a>
+      <figcaption>Client approval creates 1,250 dUSD of contractor credit. The later withdrawal has its own transfer receipt.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="case-scope wrap" id="scope" aria-labelledby="scope-heading">
+  <div class="section-label"><h2 id="scope-heading">Full implementation scope</h2><button class="expand-all" type="button" aria-expanded="false" aria-controls="scope-modules">Expand all +</button></div>
+  <div class="module-list" id="scope-modules">
+    <details class="module-item" open>
+      <summary><span>Agreement and participant roles</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Each order has a client, a contractor and an independent arbiter. The contract records the agreed terms fingerprint, amount, scope and time window for each milestone.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Milestones and scope changes</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Either party can propose a new amount, scope or delivery window for an unfunded milestone. The other party must accept the same proposal. Funding binds the accepted revision.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Delivery and review windows</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>The client approves the fingerprint of a specific submission. If delivery expires, the client can receive a credit. If review expires after submission, the contractor can receive it.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Disputes and awards</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Either party can open a dispute during the relevant window. The arbiter can split the funded amount and record a decision fingerprint. After the arbitration deadline, settlement requires matching endorsements from both parties.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Private evidence</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Participants can share files with authorized case members. The workspace compares a file’s SHA-256 digest with the commitment recorded for that agreement, including evidence submitted to an arbiter.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Credits and cash withdrawals</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Settlement allocates credits to the beneficiaries. Each can withdraw in full or in part. Credits are pooled per beneficiary on a deployment, while funded and settled amounts remain traceable per milestone.</p>
+    </details>
+  </div>
+</section>
+<section class="evidence wrap" id="verification" aria-labelledby="verification-heading">
+  <div class="section-label"><h2 id="verification-heading">Verification record</h2><span>Accord 2.0.1 · Local tests</span></div>
+  <div class="evidence-list case-checks">
+    <div><h3>Clean-install release</h3><p>The standalone package passed 73 core tests, including 19 escrow contract tests. The clean build reproduced the packaged contract catalog.</p></div>
+    <div><h3>Sixteen contested orders</h3><p>A local test funded 16 different orders, varied the arbiter’s split and withdrew different amounts. After each round it checked that the contract balance covered the funds still in escrow and the outstanding credits.</p></div>
+    <div><h3>Agreement and evidence checks</h3><p>The suites exercise stale revisions, missed deadlines and conflicting settlement endorsements. Workspace checks cover access to a single case and matching a private file to its on-chain digest.</p></div>
+  </div>
+</section>
 <section class="recording wrap"><div><h2>Workflow demo</h2><p>The withdrawal step closes the contractor’s available credit.</p><button class="video-trigger text-link" type="button" data-video="accord-demo.mp4" data-title="Accord" data-poster="accord-overview.jpg"><span aria-hidden="true">▷</span> Watch demo</button></div>
 <a class="recording-still" href="accord-trace.jpg" aria-label="Open workflow screenshot"><img src="accord-trace.jpg" alt="The withdrawal step closes the contractor’s available credit." loading="lazy" width="1440" height="668"></a></section>
 <section class="packages wrap" id="packages"><div class="section-label"><h2>Project packages</h2><span>Fixed price · USD</span></div>
@@ -20,4 +80,9 @@
 <tr><th scope="row">Testnet escrow workspace</th><td>A payout and an arbitration traced on Base Sepolia with test signers.</td><td>$900</td><td>21 days</td></tr>
 </tbody></table>
 <div class="market-links"><a class="market-link" href="https://www.fiverr.com/sacykr/build-a-solidity-milestone-escrow-for-clients-and-contractors" target="_blank" rel="noopener noreferrer">Order on Fiverr <span aria-hidden="true">↗</span></a> <a class="market-link" href="https://www.upwork.com/services/product/development-it-a-custom-milestone-escrow-for-client-and-contractor-payments-2129478143876948446" target="_blank" rel="noopener noreferrer">Order on Upwork <span aria-hidden="true">↗</span></a></div></section>
+<section class="related case-related wrap" aria-labelledby="related-heading">
+  <div class="section-label"><h2 id="related-heading">Related projects</h2></div>
+  <a href="order-escrow.html"><div><h3>Order Escrow</h3><p>Explore the Solana implementation of milestone funding, delivery and disputes.</p></div><span aria-hidden="true">↗</span></a>
+  <a href="atlas.html"><div><h3>Ethereum Atlas</h3><p>See how a finance workspace ties business records to verified on-chain transfers.</p></div><span aria-hidden="true">↗</span></a>
+</section>
 <section class="contact" id="contact"><div class="wrap"><div class="section-label"><span>Contact</span><span>Project enquiries & collaboration</span></div><h2>Have something<br>in mind?</h2><a class="contact-email" href="mailto:sa121812138@gmail.com">sa121812138@gmail.com<span aria-hidden="true">↗</span></a><div class="contact-bottom"><p>A brief outline, your current stage, and a timeline<br>are a good place to start.</p><div><button type="button" class="copy-email" data-email="sa121812138@gmail.com">Copy email ⧉</button><span class="copy-feedback" role="status" aria-live="polite"></span></div></div></div></section></main><footer class="site-footer wrap"><a href="index.html">© SA · 2026</a><span>Solidity / Solana / Full-stack</span><a href="https://github.com/sa1218" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="#top">Back to top ↑</a></footer><dialog id="video-dialog" aria-labelledby="video-title"><div class="video-top"><h2 id="video-title"></h2><button type="button" class="dialog-close" aria-label="Close recording">×</button></div><video controls playsinline preload="none"></video><div class="video-help"><span>Project walkthrough · demonstration data</span><a class="video-original" href="#" target="_blank" rel="noopener">Open original <span aria-hidden="true">↗</span></a></div></dialog></body></html>

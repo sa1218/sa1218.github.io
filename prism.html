@@ -1,16 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prism — SA</title><meta name="description" content="A stablecoin checkout for merchants who share each sale. Prism applies the agreed split at payment and keeps the invoice, recipient transfers and refunds on one statement."><meta name="author" content="SA"><meta name="theme-color" content="#f2f1ed"><meta property="og:type" content="website"><meta property="og:title" content="Prism — SA"><meta property="og:description" content="A stablecoin checkout for merchants who share each sale. Prism applies the agreed split at payment and keeps the invoice, recipient transfers and refunds on one statement."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https://github.com https://*.githubusercontent.com; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'none'"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head><body class="case-page" id="top"><a class="skip-link" href="#main">Skip to content</a><header class="site-header wrap"><a class="wordmark" href="index.html" aria-label="SA home">SA<span>/</span></a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="mailto:sa121812138@gmail.com">Email <span aria-hidden="true">↗</span></a></nav></header><main id="main">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prism — SA</title><meta name="description" content="A stablecoin checkout for merchants who share each sale. Prism applies the agreed split at payment and keeps the invoice, recipient transfers and refunds on one statement."><meta name="author" content="SA"><meta name="theme-color" content="#f2f1ed"><meta property="og:type" content="website"><meta property="og:title" content="Prism — SA"><meta property="og:description" content="A stablecoin checkout for merchants who share each sale. Prism applies the agreed split at payment and keeps the invoice, recipient transfers and refunds on one statement."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https://github.com https://*.githubusercontent.com; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'none'"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head><body class="case-page solidity-case" id="top"><a class="skip-link" href="#main">Skip to content</a><header class="site-header wrap"><a class="wordmark" href="index.html" aria-label="SA home">SA<span>/</span></a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="mailto:sa121812138@gmail.com">Email <span aria-hidden="true">↗</span></a></nav></header><main id="main">
 <section class="case-hero wrap">
   <a class="back-link" href="index.html#solidity">← Solidity projects</a>
   <div class="case-kicker"><span>Solidity / Merchant payments</span></div>
   <h1>Prism</h1>
   <div class="case-introduction"><h2>One checkout, two recipients and a traceable refund.</h2><div><p>A stablecoin checkout for merchants who share each sale. Prism applies the agreed split at payment and keeps the invoice, recipient transfers and refunds on one statement.</p><p class="tools">Solidity / ERC-20 / Base / Hardhat</p></div></div>
-  <div class="case-actions"><a class="text-link" href="#packages">See packages ↓</a><button class="video-trigger text-link" type="button" data-video="prism-demo.mp4" data-title="Prism" data-poster="prism-overview.jpg"><span aria-hidden="true">▷</span> Watch demo</button><a class="text-link" href="mailto:sa121812138@gmail.com?subject=Project%20discussion%3A%20Prism">Discuss this project ↗</a></div>
+  <div class="case-actions"><a class="text-link" href="#workflow">Explore the workflow ↓</a><a class="text-link" href="#packages">See packages ↓</a><button class="video-trigger text-link" type="button" data-video="prism-demo.mp4" data-title="Prism" data-poster="prism-overview.jpg"><span aria-hidden="true">▷</span> Watch demo</button><a class="text-link" href="mailto:sa121812138@gmail.com?subject=Project%20discussion%3A%20Prism">Discuss this project ↗</a></div>
   <div class="market-links"><a class="market-link" href="https://www.fiverr.com/sacykr/build-a-stablecoin-checkout-that-splits-payments-between-recipients" target="_blank" rel="noopener noreferrer">Order on Fiverr <span aria-hidden="true">↗</span></a> <a class="market-link" href="https://www.upwork.com/services/product/development-it-a-custom-stablecoin-checkout-that-splits-payments-between-recipients-2129477601250798064" target="_blank" rel="noopener noreferrer">Order on Upwork <span aria-hidden="true">↗</span></a></div>
 </section>
 <figure class="case-cover wrap"><a href="prism-overview.jpg" target="_blank" rel="noopener"><img src="prism-overview.jpg" alt="The merchant workspace where the split invoice is configured." width="1440" height="668"></a>
 <figcaption><span>The merchant workspace where the split invoice is configured.</span><span>Open full image ↗</span></figcaption></figure>
-<section class="case-context wrap"><div><h2 class="eyebrow">The problem</h2><p>How does a studio split revenue with an artist and still handle a partial refund?</p></div><div><h2 class="eyebrow">Inside the workflow</h2><p>In the demo, a 240-unit invoice splits 80/20. The artist receives 192 and the studio receives 48. A later 60-unit refund comes from the merchant’s reserve and appears on the same invoice.</p></div></section>
+<section class="case-context wrap" aria-label="Project context">
+  <div><h2 class="eyebrow">The problem</h2><p>An artist and a studio share each sale. The buyer wants a single checkout, each recipient wants the agreed share, and the merchant still needs a way to refund a customer after both payouts have cleared.</p></div>
+  <div><h2 class="eyebrow">Engineering work</h2><p>Prism connects the customer’s invoice, the merchant’s refund desk and a statement that finance can rebuild from token transfers. A payout profile fixes who receives each share when the invoice is issued.</p></div>
+</section>
+<section class="case-walkthrough wrap" id="workflow" aria-labelledby="workflow-heading">
+  <div class="walkthrough-head">
+    <h2 id="workflow-heading">Following a 240 dUSD sale</h2>
+    <nav aria-label="Technical details"><a href="#scope">Implementation ↓</a><a href="#verification">Verification ↓</a></nav>
+  </div>
+  <div class="walkthrough-content">
+    <ol class="walkthrough-steps">
+      <li><h3>Issue the split invoice</h3><p>The merchant issues an invoice against the artist and studio’s 80/20 payout profile. Checkout shows the amount and both recipients before the buyer pays.</p></li>
+      <li><h3>Settle both shares</h3><p>The buyer pays 240 demo dollars once. In the same transaction the artist receives 192 and the studio receives 48. Both transfers refer to the original invoice.</p></li>
+      <li><h3>Return part of the sale</h3><p>The merchant refunds 60 dUSD to the original payer from a separately funded reserve. The two payouts stand, and the order history now includes the refund reference.</p></li>
+    </ol>
+    <figure class="walkthrough-frame">
+      <a href="prism-workflow.jpg" target="_blank" rel="noopener" aria-label="Open full-size Prism workflow screenshot">
+        <img src="prism-workflow.jpg" alt="Prism refund record showing 60 dUSD returned to the payer from the merchant reserve under reference RET-2048." width="1440" height="668" loading="lazy">
+        <span aria-hidden="true">↗</span>
+      </a>
+      <figcaption>Refund RET-2048 records the payer, the 60 dUSD returned and the merchant reserve that funded it.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="case-scope wrap" id="scope" aria-labelledby="scope-heading">
+  <div class="section-label"><h2 id="scope-heading">Full implementation scope</h2><button class="expand-all" type="button" aria-expanded="false" aria-controls="scope-modules">Expand all +</button></div>
+  <div class="module-list" id="scope-modules">
+    <details class="module-item" open>
+      <summary><span>Merchant payout profiles</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Each profile can have 2–16 wallets whose percentages total 100%. Updating a profile creates a revision. Existing invoices keep the recipients and weights they were issued with.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Invoice issuance and checkout</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Each invoice fixes its asset, amount, expiry, order reference and optional payer. A customer can inspect the exact per-wallet amounts before approving and paying it once.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Distribution and rounding</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Prism distributes the full payment in one transaction. The final recipient receives any rounding remainder. Up to 20 invoices can settle together as an atomic batch.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Refund reserves and staff permissions</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>Merchant reserves are accounted for separately. A refund goes to the original payer and has a unique reference. Delegated staff can receive separate issue, cancellation and refund permissions, with daily refund limits.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Statements and reconciliation</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>The exporter checks actual token transfers against the invoice allocations at a confirmed block. Its merchant CSV records each sale, recipient payout, refund and change in the reserve.</p>
+    </details>
+    <details class="module-item">
+      <summary><span>Checkout and order integration</span><span class="expand-sign" aria-hidden="true">+</span></summary>
+      <p>The merchant workspace and customer checkout read the same invoice ID. The order reference connects the payment history to the merchant’s order system and refund desk.</p>
+    </details>
+  </div>
+</section>
+<section class="evidence wrap" id="verification" aria-labelledby="verification-heading">
+  <div class="section-label"><h2 id="verification-heading">Verification record</h2><span>Prism 2.0.1 · Local tests</span></div>
+  <div class="evidence-list case-checks">
+    <div><h3>Clean-install release</h3><p>The standalone package passed 78 core tests, including 24 product-specific tests. The clean build reproduced the packaged contract catalog.</p></div>
+    <div><h3>Rounding at the smallest unit</h3><p>A 101-unit invoice split at 62.5% and 37.5% pays 63 and 38 base units. The tests reconcile both recipient amounts to the full payment.</p></div>
+    <div><h3>An independent merchant statement</h3><p>A separate local test paid two merchants in one batch. For one merchant, the statement matched a 100-token sale, 30/70 payouts, a 12-token refund and a closing reserve of 33 to the underlying transfers.</p></div>
+  </div>
+</section>
 <section class="recording wrap"><div><h2>Workflow demo</h2><p>The demo sale allocates 192 units to the artist and 48 to the studio.</p><button class="video-trigger text-link" type="button" data-video="prism-demo.mp4" data-title="Prism" data-poster="prism-overview.jpg"><span aria-hidden="true">▷</span> Watch demo</button></div>
 <a class="recording-still" href="prism-trace.jpg" aria-label="Open workflow screenshot"><img src="prism-trace.jpg" alt="The demo sale allocates 192 units to the artist and 48 to the studio." loading="lazy" width="1440" height="668"></a></section>
 <section class="packages wrap" id="packages"><div class="section-label"><h2>Project packages</h2><span>Fixed price · USD</span></div>
@@ -20,4 +80,9 @@
 <tr><th scope="row">Testnet merchant checkout</th><td>Branded Base Sepolia checkout, with a sale and refund traced end to end.</td><td>$650</td><td>14 days</td></tr>
 </tbody></table>
 <div class="market-links"><a class="market-link" href="https://www.fiverr.com/sacykr/build-a-stablecoin-checkout-that-splits-payments-between-recipients" target="_blank" rel="noopener noreferrer">Order on Fiverr <span aria-hidden="true">↗</span></a> <a class="market-link" href="https://www.upwork.com/services/product/development-it-a-custom-stablecoin-checkout-that-splits-payments-between-recipients-2129477601250798064" target="_blank" rel="noopener noreferrer">Order on Upwork <span aria-hidden="true">↗</span></a></div></section>
+<section class="related case-related wrap" aria-labelledby="related-heading">
+  <div class="section-label"><h2 id="related-heading">Related projects</h2></div>
+  <a href="atlas.html"><div><h3>Ethereum Atlas</h3><p>Follow a Prism sale into a treasury account and an approved supplier payment.</p></div><span aria-hidden="true">↗</span></a>
+  <a href="accord.html"><div><h3>Accord</h3><p>See how a client releases a contractor’s funds after accepting a milestone.</p></div><span aria-hidden="true">↗</span></a>
+</section>
 <section class="contact" id="contact"><div class="wrap"><div class="section-label"><span>Contact</span><span>Project enquiries & collaboration</span></div><h2>Have something<br>in mind?</h2><a class="contact-email" href="mailto:sa121812138@gmail.com">sa121812138@gmail.com<span aria-hidden="true">↗</span></a><div class="contact-bottom"><p>A brief outline, your current stage, and a timeline<br>are a good place to start.</p><div><button type="button" class="copy-email" data-email="sa121812138@gmail.com">Copy email ⧉</button><span class="copy-feedback" role="status" aria-live="polite"></span></div></div></div></section></main><footer class="site-footer wrap"><a href="index.html">© SA · 2026</a><span>Solidity / Solana / Full-stack</span><a href="https://github.com/sa1218" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="#top">Back to top ↑</a></footer><dialog id="video-dialog" aria-labelledby="video-title"><div class="video-top"><h2 id="video-title"></h2><button type="button" class="dialog-close" aria-label="Close recording">×</button></div><video controls playsinline preload="none"></video><div class="video-help"><span>Project walkthrough · demonstration data</span><a class="video-original" href="#" target="_blank" rel="noopener">Open original <span aria-hidden="true">↗</span></a></div></dialog></body></html>
